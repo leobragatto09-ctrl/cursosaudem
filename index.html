@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde & Longevidade</title>
+    <style>
+        :root {
+            --verde-saude: #2e7d32;
+            --verde-claro: #f0f7f0;
+            --branco: #ffffff;
+            --texto: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--verde-claro);
+            color: var(--texto);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Menu de Navegação */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: var(--branco);
+            padding: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar button {
+            background: transparent;
+            border: none;
+            color: #95a5a6;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .navbar button.active {
+            color: var(--verde-saude);
+            border-bottom: 3px solid var(--verde-saude);
+        }
+
+        .container {
+            max-width: 480px;
+            margin: auto;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        h1 { font-size: 28px; color: var(--verde-saude); margin-bottom: 10px; }
+        p { font-size: 18px; color: #576574; margin-bottom: 20px; }
+
+        /* CAIXA DO VÍDEO HORIZONTAL (16:9) */
+        .video-card-modern {
+            background: var(--branco);
+            padding: 15px;
+            border-radius: 25px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.05);
+            max-width: 320px;
+        }
+
+        .video-thumb-horizontal {
+            width: 100%;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-saude);
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* MODAL DO VÍDEO */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            width: 95%;
+            max-width: 550px;
+            position: relative;
+        }
+
+        .video-frame-16-9 {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .video-frame-16-9 iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+
+        .btn-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* CARD DO PRODUTO ÚNICO */
+        .product-card {
+            background: var(--branco);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-top: 25px;
+        }
+
+        .price-tag {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--texto);
+            margin: 20px 0;
+        }
+
+        .btn-buy {
+            display: block;
+            background: var(--verde-saude);
+            color: white;
+            text-decoration: none;
+            padding: 22px;
+            border-radius: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-buy:active { transform: scale(0.97); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeInUp 0.5s ease; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button onclick="showTab('home')" id="nav-home" class="active">Início</button>
+        <button onclick="showTab('plan')" id="nav-plan">O Curso</button>
+    </nav>
+
+    <div class="container">
+        
+        <section id="home" class="tab-content active">
+            <h1>Sua Saúde em Foco</h1>
+            <p>Assista ao vídeo abaixo e veja como transformar sua disposição diária.</p>
+            
+            <div class="video-card-modern" onclick="toggleModal(true)">
+                <div class="video-thumb-horizontal">
+                    <div class="play-button">▶</div>
+                </div>
+                <p style="font-size: 14px; margin-top: 10px; font-weight: bold; color: var(--verde-saude);">TOQUE PARA ASSISTIR</p>
+            </div>
+
+            <button class="btn-buy" onclick="showTab('plan')" style="margin-top: 25px; background: #27ae60;">QUERO CONHECER O CURSO</button>
+        </section>
+
+        <section id="plan" class="tab-content">
+            <div class="product-card">
+                <span style="background: #fff3e0; color: #ef6c00; padding: 5px 15px; border-radius: 50px; font-size: 14px; font-weight: bold;">OFERTA DE LANÇAMENTO</span>
+                <h2 style="margin: 20px 0 10px 0; font-size: 32px;">Saúde Plena</h2>
+                <p style="text-align: center; font-size: 18px;">Acesso completo a 14 aulas exclusivas para melhorar sua qualidade de vida e vitalidade.</p>
+                
+                <div class="price-tag"><span style="font-size: 20px; color: #8395a7;">R$</span> 12,00</div>
+                
+                <a href="SEU_LINK_AQUI" class="btn-buy">ADQUIRIR AGORA</a>
+                <p style="font-size: 14px; margin-top: 20px; color: #7f8c8d;">🔒 Pagamento 100% Seguro</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="videoModal" class="modal" onclick="closeOnOverlay(event)">
+        <div class="modal-content">
+            <div class="btn-close" onclick="toggleModal(false)">✕ FECHAR</div>
+            <div class="video-frame-16-9">
+                <iframe src="https://app.heygen.com/embeds/e375aeb3059843ee9d9e6e8eacd263ca" allow="fullscreen; autoplay"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.navbar button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('nav-' + id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function toggleModal(show) {
+            document.getElementById('videoModal').style.display = show ? 'flex' : 'none';
+        }
+
+        function closeOnOverlay(e) {
+            if(e.target.id === 'videoModal') toggleModal(false);
+        }
+    </script>
+</body>
+</html>
